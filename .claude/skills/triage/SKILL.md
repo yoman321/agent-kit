@@ -1,11 +1,23 @@
 ---
 name: triage
-description: Use first on any request for work in this repo, and always when one message asks for more than one thing. Splits the request into tasks, picks the workflow skill for each (feature, investigate, project-status), and decides what runs here, what runs in parallel, and what runs one after another.
+description: Use first on any request for work in this repo, and always when one message asks for more than one thing. Splits the request into tasks, picks the workflow skill for each (feature, investigate, project-status, research), and decides what runs here, what runs in parallel, and what runs one after another.
 ---
 
 # Triage: one request, the right workflow for each task
 
 Read `AGENTS.md` and `docs/project.md` first. They win over this file.
+
+## 0. Bring the main folder up to date
+
+The main folder (the first line of `git worktree list`) is what the user's dev server runs. A merge on GitHub does not reach it by itself. Once per session, before step 1:
+
+1. `git fetch origin`.
+2. In the main folder, check three things:
+   - No changes to tracked files (`git status --porcelain --untracked-files=no` prints nothing).
+   - Its branch is already in `origin/main` (`git merge-base --is-ancestor HEAD origin/main` exits 0). A squash-merged branch fails this: leave it.
+   - It is not already level with `origin/main` (`git rev-parse HEAD` and `git rev-parse origin/main` differ, or it is not on `main`).
+3. All three hold: `git switch main`, then `git merge --ff-only origin/main`. Anything else: change nothing, and say in one line why.
+4. Tell the user what moved, in one line. If their dev server is running, say it still runs the old code until they restart it. If migration files changed, say the migrate command in `docs/project.md` is needed. Never stop their processes, run migrations, or delete a branch yourself.
 
 ## 1. List the tasks
 
@@ -18,7 +30,8 @@ Write each task the user asked for as one line. Two asks about the same change a
 | New or changed behavior in the code, schema or config, and the docs that go with it | `feature` |
 | "Why does X happen?", "Is X broken?", "How does X work?" | `investigate` (read only) |
 | "What is left?", "Where do things stand?", "What next?" | `project-status` (read only) |
-| A question about tools or ideas, not this code | No skill. Answer it. |
+| "Find ideas for X", "What are others doing about Y?" | `research` (read only) |
+| A question about tools, not this code | No skill. Answer it. |
 
 ## 3. Find what each task touches
 

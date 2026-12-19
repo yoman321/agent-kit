@@ -8,7 +8,7 @@ The rules, skills and agents for Claude Code sessions, ready to drop into a new 
 |---|---|---|
 | `AGENTS.md` | Fixed rules: sessions, stop-and-ask, tests first, boundaries | No (only the security list, if it does not fit) |
 | `CLAUDE.md` | Loads `AGENTS.md` and `docs/project.md` | No |
-| `.claude/skills/` | `triage`, `feature`, `investigate`, `project-status` | No |
+| `.claude/skills/` | `triage`, `feature`, `investigate`, `project-status`, `research` | No |
 | `.claude/agents/` | `planner`, `plan-grader`, `build-reviewer` | No |
 | `.claude/settings.json` | Deny rules and sandbox | Add the package hosts the project needs |
 | `docs/project.md` | Commands, stack, style, invariants | Yes: fill in every `<...>` |

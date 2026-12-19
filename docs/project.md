@@ -90,3 +90,4 @@ Reusable workflows in `.claude/skills/<name>/SKILL.md`. Claude picks one by its 
 | `feature` | Build or change behavior, plan to pull request. | Yes |
 | `investigate` | "Why does X happen?", a failing test, an error. | No |
 | `project-status` | "What is left?", "What blocks X?", "What next?" | No |
+| `research` | "Find ideas for X": searches the web and connected tools, answers with sources. | No |

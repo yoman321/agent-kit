@@ -12,8 +12,11 @@ Pick a short kebab-case name, `<feature>`. Commit after every step.
 ## 1. Branch
 
 ```bash
-git checkout -b <feature> main
+git fetch origin
+git checkout --no-track -b <feature> origin/main
 ```
+
+Branch from `origin/main`, not local `main`: local `main` can be behind GitHub. `--no-track` keeps git from writing `.git/config`, which the sandbox blocks.
 
 ## 2. Plan — `plans/<feature>.md`
 
@@ -63,7 +66,7 @@ Update what the work changed: `README.md` (routes, settings), `.env.example` if 
 
 ## 9. Review
 
-Launch the `build-reviewer` agent with the plan path and `git diff main...<feature>`. Decide each finding under `## Decisions` in `plans/<feature>.impl-review.md`. Fix, then run step 7 again.
+Launch the `build-reviewer` agent with the plan path and `git diff origin/main...<feature>`. Decide each finding under `## Decisions` in `plans/<feature>.impl-review.md`. Fix, then run step 7 again.
 
 ## 10. Ship
 
@@ -71,7 +74,7 @@ Launch the `build-reviewer` agent with the plan path and `git diff main...<featu
 git push -u origin <feature>
 ```
 
-"could not lock config file .git/config" after a push is the sandbox. The push worked. Then `gh pr create --base main --head <feature> --title "..." --body-file <file>`. If `gh` fails in the sandbox, run it outside (`docs/gotchas.md`).
+"could not lock config file .git/config" after a push is the sandbox. The push worked. Run `gh pr create --base main --head <feature> --title "..." --body-file <file>` outside the sandbox (`docs/gotchas.md`).
 
 PR body: what changed; checks, with one failing line per gate from step 5; every finding with its decision (plan and build review); assumptions; still open. End with the attribution line.
 
