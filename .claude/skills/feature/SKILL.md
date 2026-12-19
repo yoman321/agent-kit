@@ -29,7 +29,7 @@ Launch the `planner` agent (`docs/project.md`, Models). Give it the user's words
 - `## Gates`: G1, G2, ... Each says the file, unit or database, and the exact numbers it asserts.
 - `## Assumptions`: A1, A2, ...
 - `## Out of scope`: what goes to `BACKLOG.md`.
-- No `## Review` heading: the grader adds it (`.claude/agents/planner.md`).
+- No `## Review` heading: the grader adds it (the `planner` agent's instructions).
 
 The plan names real files and functions. Never a library call from memory: the installed source is checked.
 

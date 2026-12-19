@@ -71,7 +71,7 @@ List the API routes: `<grep command>`. Delete this section if there is no API.
 
 ## Models
 
-Which model runs each step of a session (`AGENTS.md` → Sessions). Each agent's model is set in its own file under `.claude/agents/`; change both together.
+Which model runs each step of a session (`AGENTS.md` → Sessions). Each agent's model is set in its own file in the agent kit (`~/.claude/agents/` links there); change both together.
 
 | Step | Who | Model |
 |---|---|---|
@@ -82,7 +82,7 @@ Which model runs each step of a session (`AGENTS.md` → Sessions). Each agent's
 
 ## Skills
 
-Reusable workflows in `.claude/skills/<name>/SKILL.md`. Claude picks one by its `description` line; typing `/<name>` forces it. Each follows `AGENTS.md`, which wins if they disagree.
+Shared workflows come from the agent kit, through `~/.claude/skills/`. A skill for this project only goes in `.claude/skills/<name>/SKILL.md`, with a name no shared skill uses: a shared skill wins a name clash. Claude picks one by its `description` line; typing `/<name>` forces it. Each follows `AGENTS.md`, which wins if they disagree.
 
 | Skill | Use for | Changes code |
 |---|---|---|

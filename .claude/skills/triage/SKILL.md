@@ -41,7 +41,7 @@ Grep and read until you know the files each task will edit. Two tasks that edit 
 
 - **One task:** run its skill here.
 - **Several read-only tasks** (`investigate`, `project-status`): one subagent each, all at once. Give each the question and the file paths to read, not your reasoning. Check each report before you use it.
-- **Several `feature` tasks, no shared files:** each one gets its own session in its own worktree, and ends in its own branch and pull request. In the Claude app, start a session per task. Elsewhere, use the Agent tool with `isolation: "worktree"`. Each brief says: the task, "follow `.claude/skills/feature/SKILL.md`", the files it owns, the files it must not touch.
+- **Several `feature` tasks, no shared files:** each one gets its own session in its own worktree, and ends in its own branch and pull request. In the Claude app, start a session per task. Elsewhere, use the Agent tool with `isolation: "worktree"`. Each brief says: the task, "use the `feature` skill", the files it owns, the files it must not touch.
   Why a session, not a plain subagent: a feature needs fresh graders (`AGENTS.md`). A full session can launch them.
 - **`feature` tasks that share files:** one after another, here. If they are really one change, make them one plan.
 
