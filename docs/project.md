@@ -54,6 +54,7 @@ List the API routes: `<grep command>`. Delete this section if there is no API.
 - <language and version>. <where the code lives>.
 - Dependencies: <list>. Nothing else. Lockfile is `<file>`; installed source is under `<path>`.
 - Paid calls: <which settings or commands cost money, and what they bill>. If none: "None."
+- How each part works, its settings and exact versions: `docs/architecture.md`. Read the part you touch.
 
 ## Style
 

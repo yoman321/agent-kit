@@ -22,8 +22,9 @@ The kit is at `~/Desktop/agent-kit`. Its shared skills and agents already reach 
 1. **Check the start.**
    - `~/Desktop/agent-kit` exists. If not, stop and say so.
    - The folder is a git repo. If not, run `git init`.
+   - `~/.claude/CLAUDE.md` loads the kit's `personal.md` (`grep -q 'agent-kit/personal.md' ~/.claude/CLAUDE.md`). If not, do not change it: name in the answer the line from `KIT.md` → Once per computer that adds it.
    - Note what exists already: `AGENTS.md`, `CLAUDE.md`, `docs/project.md`, `handoff.md`, `BACKLOG.md`, `.gitignore`, `.claude/settings.json`, and any old agent files (an `AGENTS_template.md`, `.cursorrules`, a `.github/copilot-instructions.md`). Old ones you leave alone, but name them in the answer.
-   - If `docs/project.md` exists without the template's marker comment (`grep -q 'Fill in every <...> below' docs/project.md` fails), the repo is already set up. Check only that it has the headings the shared skills read: `### Verify`, `### Databases`, `### Routes` (or a line saying there is no API), a `Paid calls` line, `## Invariants`. Name any that are missing, offer to add them, and stop. Do not judge by `<...>` text: real commands hold placeholders like `--user <id>`.
+   - If `docs/project.md` exists without the template's marker comment (`grep -q 'Fill in every <...> below' docs/project.md` fails), the repo is already set up. Check only that it has the headings the shared skills read: `### Verify`, `### Databases`, `### Routes` (or a line saying there is no API), a `Paid calls` line, `## Invariants`, `## Agents and skills`. Name any that are missing, and say its length in words (`wc -w`): over about 2000, offer to move detail to `docs/architecture.md` as in step 4. Offer to add what is missing, and stop. Do not judge by `<...>` text: real commands hold placeholders like `--user <id>`.
    - If the marker is there, the setup is unfinished: go on, and fill only what is still blank.
 
 2. **Copy the starter files.**
@@ -32,7 +33,7 @@ The kit is at `~/Desktop/agent-kit`. Its shared skills and agents already reach 
    rsync -a --ignore-existing --exclude .git --exclude KIT.md --exclude CLAUDE.md --exclude .claude/skills --exclude .claude/agents --exclude .claude/worktrees --exclude .claude/settings.local.json --exclude '.claude/.cc-*' ~/Desktop/agent-kit/ ./
    ```
 
-   This brings `AGENTS.md`, `docs/project.md`, `docs/gotchas.md`, `handoff.md`, `BACKLOG.md`, `plans/.gitkeep`, `.gitignore` and `.claude/settings.json`, each only if missing.
+   This brings `AGENTS.md`, `docs/project.md`, `docs/architecture.md`, `docs/gotchas.md`, `handoff.md`, `BACKLOG.md`, `plans/.gitkeep`, `.gitignore` and `.claude/settings.json`, each only if missing.
 
    - If the repo already had a `.gitignore`, add each line of the kit's `.gitignore` that it lacks, at the end, under `# agent kit`.
    - If `~/.claude/CLAUDE.md` already loads the kit's `AGENTS.md` (`grep -q 'agent-kit/AGENTS.md' ~/.claude/CLAUDE.md`), delete the `AGENTS.md` you just copied (only if it was not there in step 1): the rules would load twice.
@@ -42,7 +43,9 @@ The kit is at `~/Desktop/agent-kit`. Its shared skills and agents already reach 
    - If it exists: add the same import lines at the top, and keep everything else. Facts in it that belong in `docs/project.md` move there in step 4; say which.
 
 4. **Fill in `docs/project.md` from the code.** Read before writing. The template's lines are the least to fill: add any other command or fact the repo needs.
-   - **Stack:** language and version, where the code lives, dependencies and the lockfile, from the package files.
+
+   **Keep it short.** Every session loads it whole, so keep it under about 2000 words. It holds what any task needs: commands, the stack in one or two lines a part, style, invariants. Detail only some tasks need goes in `docs/architecture.md`, one section per part: how a service, worker or screen behaves, its settings, exact versions, library quirks. Never put a rule there: a rule a session must always follow stays in `docs/project.md`. Never put there what the code says plainly.
+   - **Stack:** language and version, where the code lives, dependencies (names only) and the lockfile, from the package files. Exact versions and how each part works go in `docs/architecture.md`.
    - **Commands:** every one you find (setup, test-fast, test-full, test-single, typecheck, lint, build, run, db-up, migrate, and the like), from the `Makefile`, scripts or README. One test-single line per test runner that has one. Write a command as it must really be typed, with the arguments it needs.
    - **Verify:** the four commands a pull request must pass. Then, for each test runner (Go, pytest, node, ...), how to see its database tests ran and were not skipped: the skip message to look for, or the skip count that must be 0.
    - **Databases:** names from the config, `docker-compose*.yml` or `.env.example` (never `.env`). If the config names no separate test database, or points the test setting at the same database as the app, do not invent a name: leave the test database blank, say so in the Databases section, and ask in step 6.
@@ -50,7 +53,7 @@ The kit is at `~/Desktop/agent-kit`. Its shared skills and agents already reach 
    - **Paid calls:** any SDK, command or setting that bills (an LLM API, a cloud service), and what turns it on. If none: "None."
    - **Style:** the test framework and where tests sit, then 3 to 8 rules for patterns you see repeated, the ones a new contributor would get wrong. One short real snippet where a pattern is unclear.
    - **Invariants:** draft the ones the code and README show plainly (all times in UTC, a table that is append-only, a server bound to localhost, data that is never logged). Mark each drafted one `(from the code; confirm)`. They are confirmed or cut in step 6.
-   - **Skills:** list any skill in this repo's own `.claude/skills/`.
+   - **Agents and skills:** keep the template's paragraph. List any skill in this repo's own `.claude/skills/`, and say what it does in one line. If one has the name of a shared skill (`ls ~/.claude/skills`), say so in the answer: the shared one wins.
    Fill each template blank with what you found. Keep the headings: the shared skills read them by name.
 
 5. **Settings.** In `.claude/settings.json`, add the hosts the package manager needs to `sandbox.network.allowedDomains`: Go `proxy.golang.org`, `sum.golang.org`; Python `pypi.org`, `files.pythonhosted.org`; npm `registry.npmjs.org`; Rust `crates.io`, `static.crates.io`. Add a `Bash(...)` deny rule only for a command that costs money by itself. A cost that a setting turns on (an environment variable, a config value) cannot be blocked by a deny rule: write it in Paid calls and say so in the answer.
@@ -76,4 +79,4 @@ Three things, in plain words:
 
 1. What changed: each file copied, written or edited; what was already there and left alone; old agent files found.
 2. What was checked: each verify command, its exit code and skip count.
-3. What is still open: blanks left in `docs/project.md`, invariants not yet confirmed, costs a deny rule cannot block, failures, and whether to push the branch and open a pull request.
+3. What is still open: blanks left in `docs/project.md`, its length in words, invariants not yet confirmed, costs a deny rule cannot block, failures, and whether to push the branch and open a pull request.

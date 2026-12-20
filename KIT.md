@@ -13,6 +13,7 @@ The rules, skills and agents for Claude Code sessions. The skills and agents sta
 | `CLAUDE.md` | Loads `docs/project.md` | `project-setup` writes each project's own, with `@AGENTS.md` too |
 | `.claude/settings.json` | Deny rules and sandbox | Copied; add the package hosts the project needs |
 | `docs/project.md` | Commands, stack, style, invariants | Copied; every `<...>` filled in |
+| `docs/architecture.md` | How each part works: behavior, settings, versions | Copied; grows as parts are built |
 | `docs/gotchas.md` | Symptom → fix. Starts with the sandbox ones | Copied; grows as you go |
 | `handoff.md`, `BACKLOG.md`, `plans/` | Where the work stands | Copied; agents keep them |
 
