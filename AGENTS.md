@@ -37,7 +37,7 @@ Stop and ask the user before any of these. Say what you need and why, in one mes
 - Data loss: a migration that drops or rewrites columns or rows, or deleting data.
 - Invariants: changing or removing any rule under "Invariants" in `docs/project.md`.
 - Product direction: a choice the plan does not settle and a user would notice. A small assumption is not one: state it, log it, go on.
-- Boundaries: pushing to `main`, merging, tagging, force-pushing, rewriting git history, writing to `AGENTS.md`, touching production data or non-local environments. Never do these on your own: ask. Committing, pushing a feature branch and opening a pull request need no ask.
+- Boundaries: pushing to `main`, merging, tagging, force-pushing, rewriting git history, writing to `AGENTS.md`, touching production data or non-local environments. Never do these on your own: ask. Committing, pushing a feature branch, opening a pull request, and turning on auto-merge for a pull request that touches nothing under "Auto-merge" in `docs/project.md` (`feature` skill, step 10) need no ask.
 
 ## Tests first
 
