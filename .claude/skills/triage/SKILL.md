@@ -1,6 +1,6 @@
 ---
 name: triage
-description: Use first on any request for work in this repo, and always when one message asks for more than one thing. Splits the request into tasks, picks the workflow skill for each (feature, investigate, project-status, research), and decides what runs here, what runs in parallel, and what runs one after another.
+description: Use first on any request for work in this repo, and always when one message asks for more than one thing. Splits the request into tasks, picks the workflow skill for each (feature, investigate, project-status, research, project-setup), and decides what runs here, what runs in parallel, and what runs one after another.
 ---
 
 # Triage: one request, the right workflow for each task
@@ -31,6 +31,7 @@ Write each task the user asked for as one line. Two asks about the same change a
 | "Why does X happen?", "Is X broken?", "How does X work?" | `investigate` (read only) |
 | "What is left?", "Where do things stand?", "What next?" | `project-status` (read only) |
 | "Find ideas for X", "What are others doing about Y?" | `research` (read only) |
+| "Set up this repo", a repo with no `docs/project.md` | `project-setup` |
 | A question about tools, not this code | No skill. Answer it. |
 
 ## 3. Find what each task touches

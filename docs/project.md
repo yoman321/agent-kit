@@ -91,3 +91,4 @@ Shared workflows come from the agent kit, through `~/.claude/skills/`. A skill f
 | `investigate` | "Why does X happen?", a failing test, an error. | No |
 | `project-status` | "What is left?", "What blocks X?", "What next?" | No |
 | `research` | "Find ideas for X": searches the web and connected tools, answers with sources. | No |
+| `project-setup` | Set up a repo from the agent kit: starter files, `docs/project.md` filled from the code. | Docs only |
