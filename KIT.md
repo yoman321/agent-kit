@@ -11,6 +11,7 @@ The source of truth is the GitHub repo https://github.com/yoman321/agent-kit, br
 | `.claude/skills/` | `triage`, `feature`, `investigate`, `project-status`, `research`, `project-setup` | Shared, through `~/.claude/skills/` |
 | `.claude/agents/` | `planner`, `plan-grader`, `build-reviewer`, `verifier` | Shared, through `~/.claude/agents/` |
 | `personal.md` | How you like replies and reports | Every session, through `~/.claude/CLAUDE.md` |
+| `README.md` | What this repo is, for people who visit it | The kit only; never copied |
 | `AGENTS.md` | Fixed rules: sessions, stop-and-ask, tests first, boundaries | Copied into each project (or shared, see below) |
 | `CLAUDE.md` | Loads `docs/project.md` | `project-setup` writes each project's own, with `@AGENTS.md` too |
 | `.claude/settings.json` | Deny rules and sandbox | Copied; add the package hosts the project needs |
@@ -19,7 +20,7 @@ The source of truth is the GitHub repo https://github.com/yoman321/agent-kit, br
 | `docs/gotchas.md` | Symptom → fix. Starts with the sandbox ones | Copied; grows as you go |
 | `handoff.md`, `BACKLOG.md`, `plans/` | Where the work stands | Copied; agents keep them |
 
-The skills and agents never name a project. They read the project's facts from `docs/project.md`, by heading: Commands → Verify, Databases, Routes; Stack → Paid calls; Invariants. Keep those headings.
+The skills and agents never name a project. They read the project's facts from `docs/project.md`, by heading: Commands → Verify, Databases, Routes; Stack → Paid calls; Invariants; Auto-merge. Keep those headings.
 
 ## Once per computer
 
@@ -54,7 +55,7 @@ In the project folder, start Claude Code and type `/project-setup`. It copies th
 By hand instead:
 
 ```bash
-git clone -q --depth 1 https://github.com/yoman321/agent-kit.git /tmp/agent-kit && rsync -a --ignore-existing --exclude .git --exclude KIT.md --exclude CLAUDE.md --exclude personal.md --exclude .claude/skills --exclude .claude/agents /tmp/agent-kit/ <new-project>/ && rm -rf /tmp/agent-kit
+git clone -q --depth 1 https://github.com/yoman321/agent-kit.git /tmp/agent-kit && rsync -a --ignore-existing --exclude .git --exclude KIT.md --exclude CLAUDE.md --exclude personal.md --exclude README.md --exclude .claude/skills --exclude .claude/agents /tmp/agent-kit/ <new-project>/ && rm -rf /tmp/agent-kit
 ```
 
 ```bash

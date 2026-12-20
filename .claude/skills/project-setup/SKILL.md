@@ -32,13 +32,13 @@ The kit's source of truth is the GitHub repo `https://github.com/yoman321/agent-
    - The folder is a git repo. If not, run `git init`.
    - `~/.claude/CLAUDE.md` loads the kit's `personal.md` (`grep -q 'agent-kit/personal.md' ~/.claude/CLAUDE.md`). If not, do not change it: name in the answer the line from `KIT.md` → Once per computer that adds it.
    - Note what exists already: `AGENTS.md`, `CLAUDE.md`, `docs/project.md`, `handoff.md`, `BACKLOG.md`, `.gitignore`, `.claude/settings.json`, and any old agent files (an `AGENTS_template.md`, `.cursorrules`, a `.github/copilot-instructions.md`). Old ones you leave alone, but name them in the answer.
-   - If `docs/project.md` exists without the template's marker comment (`grep -q 'Fill in every <...> below' docs/project.md` fails), the repo is already set up. Check only that it has the headings the shared skills read: `### Verify`, `### Databases`, `### Routes` (or a line saying there is no API), a `Paid calls` line, `## Invariants`, `## Agents and skills`. Name any that are missing, and say its length in words (`wc -w`): over about 2000, offer to move detail to `docs/architecture.md` as in step 4. Offer to add what is missing, and stop. Do not judge by `<...>` text: real commands hold placeholders like `--user <id>`.
+   - If `docs/project.md` exists without the template's marker comment (`grep -q 'Fill in every <...> below' docs/project.md` fails), the repo is already set up. Check only that it has the headings the shared skills read: `### Verify`, `### Databases`, `### Routes` (or a line saying there is no API), a `Paid calls` line, `## Invariants`, `## Auto-merge`, `## Agents and skills`. A repo with no `## Auto-merge` never auto-merges: offer to add the section from `$KIT/docs/project.md`. Name any that are missing, and say its length in words (`wc -w`): over about 2000, offer to move detail to `docs/architecture.md` as in step 4. Offer to add what is missing, and stop. Do not judge by `<...>` text: real commands hold placeholders like `--user <id>`.
    - If the marker is there, the setup is unfinished: go on, and fill only what is still blank.
 
 2. **Copy the starter files.**
 
    ```bash
-   rsync -a --ignore-existing --exclude .git --exclude KIT.md --exclude CLAUDE.md --exclude personal.md --exclude .claude/skills --exclude .claude/agents --exclude .claude/worktrees --exclude .claude/settings.local.json --exclude '.claude/.cc-*' "$KIT/" ./
+   rsync -a --ignore-existing --exclude .git --exclude KIT.md --exclude CLAUDE.md --exclude personal.md --exclude README.md --exclude .claude/skills --exclude .claude/agents --exclude .claude/worktrees --exclude .claude/settings.local.json --exclude '.claude/.cc-*' "$KIT/" ./
    ```
 
    This brings `AGENTS.md`, `docs/project.md`, `docs/architecture.md`, `docs/gotchas.md`, `handoff.md`, `BACKLOG.md`, `plans/.gitkeep`, `.gitignore` and `.claude/settings.json`, each only if missing.
@@ -61,6 +61,7 @@ The kit's source of truth is the GitHub repo `https://github.com/yoman321/agent-
    - **Paid calls:** any SDK, command or setting that bills (an LLM API, a cloud service), and what turns it on. If none: "None."
    - **Style:** the test framework and where tests sit, then 3 to 8 rules for patterns you see repeated, the ones a new contributor would get wrong. One short real snippet where a pattern is unclear.
    - **Invariants:** draft the ones the code and README show plainly (all times in UTC, a table that is append-only, a server bound to localhost, data that is never logged). Mark each drafted one `(from the code; confirm)`. They are confirmed or cut in step 6.
+   - **Auto-merge:** keep the template's list. Fill the paths line with the folders that hold payments, billing, infra, deploy or auth code, from the tree. Mark it `(from the code; confirm)`, or write "none" if there are none.
    - **Agents and skills:** keep the template's paragraph. List any skill in this repo's own `.claude/skills/`, and say what it does in one line. If one has the name of a shared skill (`ls ~/.claude/skills`), say so in the answer: the shared one wins.
    Fill each template blank with what you found. Keep the headings: the shared skills read them by name.
 
@@ -70,6 +71,7 @@ The kit's source of truth is the GitHub repo `https://github.com/yoman321/agent-
    - Which database is the test one, and which, if any, holds real data.
    - What costs money, if step 4 found nothing sure.
    - The drafted invariants: keep, change or cut each, and any rule to add (data that must never be logged, deleted or sent out).
+   - The auto-merge list and its paths: what else must never merge without them.
    In an empty repo, also ask the stack. Put each answer in `docs/project.md`, and drop `(from the code; confirm)` from the ones confirmed. Blanks the user skips stay blank, listed in `handoff.md`. When no blank is left, delete the `<!-- Fill in every <...> below ... -->` comment.
 
 7. **Run the verify commands once.**

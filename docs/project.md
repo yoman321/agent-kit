@@ -70,6 +70,20 @@ List the API routes: `<grep command>`. Delete this section if there is no API.
 - A missing value stays null. Never fill it with zero or a guess.
 - Secrets are never logged and never returned by the API.
 
+## Auto-merge
+
+<!-- The forbidden list. Add to it freely. Removing a line is the user's call. -->
+
+A `feature` pull request turns on GitHub auto-merge by itself (`feature` skill, step 10) unless it touches anything below. Then it waits for the user to merge.
+
+- Payments, billing, or anything that can charge (Stack → Paid calls).
+- Infrastructure: deploys, CI (`.github/`), Docker, Terraform, cloud, DNS or server config.
+- Auth, sessions, permissions, tokens, keys, encryption.
+- A migration that changes or drops data.
+- Adding, upgrading or removing a dependency.
+- A rule under "Invariants", `AGENTS.md`, `CLAUDE.md`, or anything under `.claude/`.
+- These paths: <globs this project never auto-merges, such as `billing/**`, `infra/**`; or "none">.
+
 ## Agents and skills
 
-The shared agents (`planner`, `plan-grader`, `build-reviewer`, `verifier`) and skills come from the agent kit, through `~/.claude/agents/` and `~/.claude/skills/`; each agent's model and effort are set in its own file there. The main session's model and effort come from the user's `~/.claude/settings.json`. The shared skills read this file by heading (Commands → Verify, Databases, Routes; Stack → Paid calls; Invariants): keep those headings. A skill for this project only goes in `.claude/skills/<name>/SKILL.md`, with a name no shared skill uses: a shared skill wins a name clash. List such skills here.
+The shared agents (`planner`, `plan-grader`, `build-reviewer`, `verifier`) and skills come from the agent kit, through `~/.claude/agents/` and `~/.claude/skills/`; each agent's model and effort are set in its own file there. The main session's model and effort come from the user's `~/.claude/settings.json`. The shared skills read this file by heading (Commands → Verify, Databases, Routes; Stack → Paid calls; Invariants; Auto-merge): keep those headings. A skill for this project only goes in `.claude/skills/<name>/SKILL.md`, with a name no shared skill uses: a shared skill wins a name clash. List such skills here.

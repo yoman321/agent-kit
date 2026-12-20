@@ -113,8 +113,24 @@ git push -u origin <feature>
 
 "could not lock config file .git/config" after a push is the sandbox. The push worked. Run `gh pr create --base main --head <feature> --title "..." --body-file <file>` outside the sandbox (`docs/gotchas.md`).
 
-PR body: what changed; risk level; checks, with one failing line per gate from step 5; every finding with its decision (plan and build review); assumptions; still open. End with the attribution line.
+PR body: what changed; risk level; checks, with one failing line per gate from step 5; every finding with its decision (plan and build review); assumptions; auto-merge on or off, and why; still open. End with the attribution line.
+
+**Auto-merge.** Turn it on only when all of these hold. Any doubt means off.
+
+- `docs/project.md` has a `## Auto-merge` section. No section: off.
+- The pull request is not a draft, and step 7 passed on its last commit.
+- Neither the diff (`git diff --name-only origin/main...<feature>`, then the diff itself) nor the plan touches anything in that section's list, its paths included.
+- No "Stop and ask" item came up in this session.
+- No high or medium finding is left under "still open".
+
+Then, outside the sandbox:
+
+```bash
+gh pr merge <number> --auto --squash
+```
+
+GitHub merges once the branch's required checks pass. With none required, it may merge right away. If it says auto-merge is not allowed for the repo, do not change the repo's settings: name the fix in step 11 (`gh repo edit --enable-auto-merge`, for the user to run). Off: say which line of the list it hit, in the PR body and in step 11.
 
 ## 11. Tell the user
 
-Three things, in plain words: what changed, what was checked, what is still open. This report goes back to the main chat.
+Three things, in plain words: what changed, what was checked, what is still open. Say whether auto-merge is on, and if not, why. This report goes back to the main chat.

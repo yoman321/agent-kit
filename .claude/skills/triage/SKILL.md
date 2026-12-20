@@ -61,4 +61,4 @@ A few lines to the user: each task, its skill, where it runs, at what effort. Th
 
 ## 6. When parallel work comes back
 
-Read each result or diff yourself before you call it done: a report is a claim, not proof. Give the user each task's three things (what changed, what was checked, what is still open) and its pull request link. Branches stay apart. Merge only if the user says so.
+Read each result or diff yourself before you call it done: a report is a claim, not proof. Give the user each task's three things (what changed, what was checked, what is still open) and its pull request link, and whether auto-merge is on for it. Branches stay apart. A pull request merges only through `feature` step 10's auto-merge, or when the user says so.
