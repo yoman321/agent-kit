@@ -8,6 +8,7 @@ The rules, skills and agents for Claude Code sessions. The skills and agents sta
 |---|---|---|
 | `.claude/skills/` | `triage`, `feature`, `investigate`, `project-status`, `research`, `project-setup` | Shared, through `~/.claude/skills/` |
 | `.claude/agents/` | `planner`, `plan-grader`, `build-reviewer` | Shared, through `~/.claude/agents/` |
+| `personal.md` | How you like replies and reports | Every session, through `~/.claude/CLAUDE.md` |
 | `AGENTS.md` | Fixed rules: sessions, stop-and-ask, tests first, boundaries | Copied into each project (or shared, see below) |
 | `CLAUDE.md` | Loads `docs/project.md` | `project-setup` writes each project's own, with `@AGENTS.md` too |
 | `.claude/settings.json` | Deny rules and sandbox | Copied; add the package hosts the project needs |
@@ -27,6 +28,10 @@ ln -s ~/Desktop/agent-kit/.claude/skills/* ~/.claude/skills/
 
 ```bash
 mkdir -p ~/.claude/agents && ln -s ~/Desktop/agent-kit/.claude/agents/* ~/.claude/agents/
+```
+
+```bash
+echo '@~/Desktop/agent-kit/personal.md' >> ~/.claude/CLAUDE.md
 ```
 
 A new skill or agent added to the kit later needs its own `ln -s` line. A change to one that is already linked needs nothing.

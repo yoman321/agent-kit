@@ -69,26 +69,6 @@ List the API routes: `<grep command>`. Delete this section if there is no API.
 - A missing value stays null. Never fill it with zero or a guess.
 - Secrets are never logged and never returned by the API.
 
-## Models
+## Agents and skills
 
-Which model runs each step of a session (`AGENTS.md` → Sessions). Each agent's model is set in its own file in the agent kit (`~/.claude/agents/` links there); change both together.
-
-| Step | Who | Model |
-|---|---|---|
-| Plan, decide findings | `planner` | opus |
-| Grade the plan | `plan-grader` | sonnet |
-| Gates, build, fixes, pull request | main session | the user's own setting |
-| Review the build | `build-reviewer` | sonnet |
-
-## Skills
-
-Shared workflows come from the agent kit, through `~/.claude/skills/`. A skill for this project only goes in `.claude/skills/<name>/SKILL.md`, with a name no shared skill uses: a shared skill wins a name clash. Claude picks one by its `description` line; typing `/<name>` forces it. Each follows `AGENTS.md`, which wins if they disagree.
-
-| Skill | Use for | Changes code |
-|---|---|---|
-| `triage` | Any request; always when one message asks for several things. Picks a skill per task and decides what runs in parallel. | No |
-| `feature` | Build or change behavior, plan to pull request. | Yes |
-| `investigate` | "Why does X happen?", a failing test, an error. | No |
-| `project-status` | "What is left?", "What blocks X?", "What next?" | No |
-| `research` | "Find ideas for X": searches the web and connected tools, answers with sources. | No |
-| `project-setup` | Set up a repo from the agent kit: starter files, `docs/project.md` filled from the code. | Docs only |
+The shared agents (`planner`, `plan-grader`, `build-reviewer`) and skills come from the agent kit, through `~/.claude/agents/` and `~/.claude/skills/`; each agent's model and effort are set in its own file there. The main session's model and effort come from the user's `~/.claude/settings.json`. The shared skills read this file by heading (Commands → Verify, Databases, Routes; Stack → Paid calls; Invariants): keep those headings. A skill for this project only goes in `.claude/skills/<name>/SKILL.md`, with a name no shared skill uses: a shared skill wins a name clash. List such skills here.

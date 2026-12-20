@@ -20,7 +20,7 @@ Branch from `origin/main`, not local `main`: local `main` can be behind GitHub. 
 
 ## 2. Plan — `plans/<feature>.md`
 
-Launch the `planner` agent (`docs/project.md`, Models). Give it the user's words, the feature name and the code paths to read. Read its plan yourself before grading. It must have these sections, in order:
+Launch the `planner` agent. Give it the user's words, the feature name and the code paths to read. Read its plan yourself before grading. It must have these sections, in order:
 
 - `_Status: draft <date>._` and who asked, with their words in quotes.
 - `## Goal`: numbered problems, each with why it matters. Then `**Done when**`.
@@ -62,7 +62,7 @@ Check that the tests that need a database or other service ran, not skipped. `do
 
 ## 8. Docs
 
-Update what the work changed: `README.md` (routes, settings), `.env.example` if there is one, `docs/project.md` (commands, stack, style), `BACKLOG.md` (drop what is fixed, add what you found), `docs/gotchas.md` (anything that cost over ten minutes). Rewrite `handoff.md` whole.
+Update what the work changed, as `AGENTS.md` → Sessions lists it, plus `BACKLOG.md` (drop what is fixed, add what you found) and `.env.example` if there is one. Rewrite `handoff.md` whole.
 
 ## 9. Review
 
