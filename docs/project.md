@@ -64,7 +64,7 @@ List the API routes: `<grep command>`. Delete this section if there is no API.
 
 ## Invariants
 
-<!-- Properties that cannot be inferred from the code. State them as absolutes. -->
+<!-- Rules that must always hold, stated as absolutes. Some show in the code (all times UTC); some only the user knows (which data is never logged). `project-setup` drafts the first kind; the user confirms. -->
 
 - A missing value stays null. Never fill it with zero or a guess.
 - Secrets are never logged and never returned by the API.
