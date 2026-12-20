@@ -2,6 +2,8 @@
 
 The rules, skills and agents for Claude Code sessions. The skills and agents stay here and reach every project through links in `~/.claude`. Each project gets its own copy of `AGENTS.md` and the starter files, made by the `project-setup` skill.
 
+The source of truth is the GitHub repo https://github.com/yoman321/agent-kit, branch `main`. `~/Desktop/agent-kit` is a working copy on one computer. New projects copy from GitHub, so a change reaches them only once it is pushed.
+
 ## What is here
 
 | File | What it is | Where it is used |
@@ -24,6 +26,10 @@ The skills and agents never name a project. They read the project's facts from `
 Run these in your own terminal: the sandbox keeps `~/.claude` read-only for agents.
 
 ```bash
+git clone https://github.com/yoman321/agent-kit.git ~/Desktop/agent-kit
+```
+
+```bash
 ln -s ~/Desktop/agent-kit/.claude/skills/* ~/.claude/skills/
 ```
 
@@ -35,7 +41,11 @@ mkdir -p ~/.claude/agents && ln -s ~/Desktop/agent-kit/.claude/agents/* ~/.claud
 echo '@~/Desktop/agent-kit/personal.md' >> ~/.claude/CLAUDE.md
 ```
 
-A new skill or agent added to the kit later needs its own `ln -s` line. A change to one that is already linked needs nothing.
+A new skill or agent added to the kit later needs its own `ln -s` line. A change to one that is already linked needs only a pull:
+
+```bash
+git -C ~/Desktop/agent-kit pull
+```
 
 ## New project
 
@@ -44,7 +54,7 @@ In the project folder, start Claude Code and type `/project-setup`. It copies th
 By hand instead:
 
 ```bash
-rsync -a --ignore-existing --exclude .git --exclude KIT.md --exclude CLAUDE.md --exclude .claude/skills --exclude .claude/agents ~/Desktop/agent-kit/ <new-project>/
+git clone -q --depth 1 https://github.com/yoman321/agent-kit.git /tmp/agent-kit && rsync -a --ignore-existing --exclude .git --exclude KIT.md --exclude CLAUDE.md --exclude personal.md --exclude .claude/skills --exclude .claude/agents /tmp/agent-kit/ <new-project>/ && rm -rf /tmp/agent-kit
 ```
 
 ```bash
@@ -57,9 +67,9 @@ A skill for one project only goes in its `.claude/skills/`, with a name the kit 
 
 ## Changing the shared parts
 
-Skills and agents: edit them here and commit. Every project sees the change at its next session.
+Skills and agents: edit them in `~/Desktop/agent-kit`, commit, and push to GitHub. Every project on this computer sees the change at its next session. Another computer sees it after `git -C ~/Desktop/agent-kit pull`.
 
-`AGENTS.md`: each project has its own copy, so a change here reaches only new projects. To push it to an existing one, copy it over in your own terminal (`cp ~/Desktop/agent-kit/AGENTS.md <project>/`), after checking `diff` for that project's own changes.
+`AGENTS.md`: each project has its own copy, so a change here reaches only new projects. To push it to an existing one, pull first, then copy it over in your own terminal (`cp ~/Desktop/agent-kit/AGENTS.md <project>/`), after checking `diff` for that project's own changes.
 
 To share one `AGENTS.md` instead, run `echo '@~/Desktop/agent-kit/AGENTS.md' >> ~/.claude/CLAUDE.md`, and remove `AGENTS.md` and its `@AGENTS.md` line from each project. `project-setup` sees that line and skips the copy. A project can then only add rules in `docs/project.md`, never cancel one.
 
@@ -68,5 +78,5 @@ To share one `AGENTS.md` instead, run `echo '@~/Desktop/agent-kit/AGENTS.md' >> 
 Cloud sessions, other computers and other people start from the repo alone, so they get no shared skills or agents. For a project that needs them there, copy them in:
 
 ```bash
-rsync -a ~/Desktop/agent-kit/.claude/skills ~/Desktop/agent-kit/.claude/agents <project>/.claude/
+git clone -q --depth 1 https://github.com/yoman321/agent-kit.git /tmp/agent-kit && rsync -a /tmp/agent-kit/.claude/skills /tmp/agent-kit/.claude/agents <project>/.claude/ && rm -rf /tmp/agent-kit
 ```

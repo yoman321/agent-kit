@@ -5,7 +5,7 @@ description: Use when the user asks to set up a repo with the agent kit - a new 
 
 # Project setup: a repo from the agent kit
 
-The kit is at `~/Desktop/agent-kit`. Its shared skills and agents already reach every repo through `~/.claude/skills/` and `~/.claude/agents/`, so they are never copied. This skill copies only what each repo owns.
+The kit's source of truth is the GitHub repo `https://github.com/yoman321/agent-kit`, branch `main`. Copy the starter files from a fresh clone of it, never from a folder on this computer. `~/Desktop/agent-kit` is only this computer's working copy: the shared skills and agents reach every repo through links from it in `~/.claude/skills/` and `~/.claude/agents/`, so they are never copied. This skill copies only what each repo owns.
 
 ## Rules
 
@@ -15,12 +15,20 @@ The kit is at `~/Desktop/agent-kit`. Its shared skills and agents already reach 
 - Installing from an existing lockfile is fine. Adding, upgrading or removing a dependency is not: ask.
 - Never run a test against a database that may hold real data. If you cannot tell which database is the test one, do not run the tests that need it.
 - Do not push, and do not open a pull request unless the user asks.
-- In a Claude session the sandbox may block shell writes to `AGENTS.md` and under `.claude/`. If a copy fails with "Operation not permitted", write that file with the Write tool from the kit's copy. Writing `.claude/settings.json` may ask the user to approve: that is expected.
+- In a Claude session the sandbox may block shell writes to `AGENTS.md` and under `.claude/`. If a copy fails with "Operation not permitted", write that file with the Write tool from the clone's copy. Writing `.claude/settings.json` may ask the user to approve: that is expected.
+- The clone needs the network to reach `github.com`. If the sandbox blocks it, run the clone again outside the sandbox. If it fails for any other reason (offline, repo gone), stop and say so. Never fall back to `~/Desktop/agent-kit` without asking.
 
 ## Steps
 
 1. **Check the start.**
-   - `~/Desktop/agent-kit` exists. If not, stop and say so.
+   - Clone the kit into a fresh temp folder. Use the path it prints wherever this skill says `$KIT`.
+
+     ```bash
+     KIT="$(mktemp -d)/agent-kit" && git clone -q --depth 1 https://github.com/yoman321/agent-kit.git "$KIT" && echo "$KIT" && git -C "$KIT" rev-parse --short HEAD
+     ```
+
+     Note the commit it prints: step 8 records it.
+   - If `~/Desktop/agent-kit` exists, check it matches GitHub: `git -C ~/Desktop/agent-kit fetch -q && git -C ~/Desktop/agent-kit status -sb`. The shared skills and agents run from it. If it is behind `origin/main` or has changes not pushed, do not touch it: say so in the answer, with the fix (`git -C ~/Desktop/agent-kit pull`, or commit and push its changes).
    - The folder is a git repo. If not, run `git init`.
    - `~/.claude/CLAUDE.md` loads the kit's `personal.md` (`grep -q 'agent-kit/personal.md' ~/.claude/CLAUDE.md`). If not, do not change it: name in the answer the line from `KIT.md` → Once per computer that adds it.
    - Note what exists already: `AGENTS.md`, `CLAUDE.md`, `docs/project.md`, `handoff.md`, `BACKLOG.md`, `.gitignore`, `.claude/settings.json`, and any old agent files (an `AGENTS_template.md`, `.cursorrules`, a `.github/copilot-instructions.md`). Old ones you leave alone, but name them in the answer.
@@ -30,12 +38,12 @@ The kit is at `~/Desktop/agent-kit`. Its shared skills and agents already reach 
 2. **Copy the starter files.**
 
    ```bash
-   rsync -a --ignore-existing --exclude .git --exclude KIT.md --exclude CLAUDE.md --exclude .claude/skills --exclude .claude/agents --exclude .claude/worktrees --exclude .claude/settings.local.json --exclude '.claude/.cc-*' ~/Desktop/agent-kit/ ./
+   rsync -a --ignore-existing --exclude .git --exclude KIT.md --exclude CLAUDE.md --exclude personal.md --exclude .claude/skills --exclude .claude/agents --exclude .claude/worktrees --exclude .claude/settings.local.json --exclude '.claude/.cc-*' "$KIT/" ./
    ```
 
    This brings `AGENTS.md`, `docs/project.md`, `docs/architecture.md`, `docs/gotchas.md`, `handoff.md`, `BACKLOG.md`, `plans/.gitkeep`, `.gitignore` and `.claude/settings.json`, each only if missing.
 
-   - If the repo already had a `.gitignore`, add each line of the kit's `.gitignore` that it lacks, at the end, under `# agent kit`.
+   - If the repo already had a `.gitignore`, add each line of `$KIT/.gitignore` that it lacks, at the end, under `# agent kit`.
    - If `~/.claude/CLAUDE.md` already loads the kit's `AGENTS.md` (`grep -q 'agent-kit/AGENTS.md' ~/.claude/CLAUDE.md`), delete the `AGENTS.md` you just copied (only if it was not there in step 1): the rules would load twice.
 
 3. **Write `CLAUDE.md`.**
@@ -69,7 +77,7 @@ The kit is at `~/Desktop/agent-kit`. Its shared skills and agents already reach 
    - Run the tests that need a database only against the test database confirmed in step 6. Without one, skip them and say so.
    - Note each exit code, and the skip counts from step 4. A failure is not yours to fix here: record it, with the lines that show why.
 
-8. **`handoff.md`.** Rewrite it whole: today's date, "set up from the agent kit", each verify command with its result (pass or fail), what is still blank, the next step.
+8. **`handoff.md`.** Rewrite it whole: today's date, "set up from the agent kit at <commit from step 1>", each verify command with its result (pass or fail), what is still blank, the next step.
 
 9. **Commit.** On a repo with no commits: commit on the current branch. Otherwise: `git checkout -b project-setup`, then commit. Add each file this skill wrote or changed by name (`plans/.gitkeep`, not `plans/`), then check `git status` shows nothing of yours left out.
 
@@ -77,6 +85,6 @@ The kit is at `~/Desktop/agent-kit`. Its shared skills and agents already reach 
 
 Three things, in plain words:
 
-1. What changed: each file copied, written or edited; what was already there and left alone; old agent files found.
+1. What changed: the kit commit the files came from; each file copied, written or edited; what was already there and left alone; old agent files found.
 2. What was checked: each verify command, its exit code and skip count.
-3. What is still open: blanks left in `docs/project.md`, its length in words, invariants not yet confirmed, costs a deny rule cannot block, failures, and whether to push the branch and open a pull request.
+3. What is still open: whether `~/Desktop/agent-kit` is out of step with GitHub, blanks left in `docs/project.md`, its length in words, invariants not yet confirmed, costs a deny rule cannot block, failures, and whether to push the branch and open a pull request.
