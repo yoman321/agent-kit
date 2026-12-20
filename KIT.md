@@ -7,7 +7,7 @@ The rules, skills and agents for Claude Code sessions. The skills and agents sta
 | File | What it is | Where it is used |
 |---|---|---|
 | `.claude/skills/` | `triage`, `feature`, `investigate`, `project-status`, `research`, `project-setup` | Shared, through `~/.claude/skills/` |
-| `.claude/agents/` | `planner`, `plan-grader`, `build-reviewer` | Shared, through `~/.claude/agents/` |
+| `.claude/agents/` | `planner`, `plan-grader`, `build-reviewer`, `verifier` | Shared, through `~/.claude/agents/` |
 | `personal.md` | How you like replies and reports | Every session, through `~/.claude/CLAUDE.md` |
 | `AGENTS.md` | Fixed rules: sessions, stop-and-ask, tests first, boundaries | Copied into each project (or shared, see below) |
 | `CLAUDE.md` | Loads `docs/project.md` | `project-setup` writes each project's own, with `@AGENTS.md` too |
