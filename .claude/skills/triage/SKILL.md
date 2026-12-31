@@ -1,6 +1,6 @@
 ---
 name: triage
-description: Use first on any request for work in this repo, and always when one message asks for more than one thing. Splits the request into tasks, picks the workflow skill for each (feature, investigate, project-status, research, project-setup), and hands each one off to its own session or subagent. The main chat only brainstorms, splits and reads results back; it never builds.
+description: Use first on any request for work in this repo, and always when one message asks for more than one thing. Splits the request into tasks, picks the workflow skill for each (feature, investigate, project-status, research, project-setup, night), and hands each one off to its own session or subagent. The main chat only brainstorms, splits and reads results back; it never builds.
 ---
 
 # Triage: one request, the right workflow for each task
@@ -34,6 +34,7 @@ Write each task the user asked for as one line. Two asks about the same change a
 | "What is left?", "Where do things stand?", "What next?" | `project-status` (read only) |
 | "Find ideas for X", "What are others doing about Y?" | `research` (read only) |
 | "Set up this repo", a repo with no `docs/project.md` | `project-setup` |
+| "Work through the night", "keep going while I sleep" | `night` (no questions until morning) |
 | A question about tools, not this code | No skill. Answer it. |
 
 ## 3. Find what each task touches
@@ -48,6 +49,7 @@ Grep and read until you know the files each task will edit. Two tasks that edit 
 | `project-setup` | its own session, in the main folder | `high` |
 | `investigate` | a subagent | `high` |
 | `project-status`, `research` | a subagent | `medium` |
+| `night` | here: this chat leads the night, and agents do the work | the user's |
 | A question about tools, brainstorming | here | the user's |
 
 - **Sessions.** In the Claude app, start one session per task with `start_session`: `initiation: "user_asked"` (the user asked for the work), a `title`, `context: "fresh"`, `effort` from the table, `use_worktree: true` for a feature, `background` (the goal, decisions so far and constraints, 80 characters or more) and the brief as `prompt`. The brief: the user's words in quotes, "use the `feature` skill" (or the task's skill), the files it owns, the files it must not touch, and the other tasks running next to it. A session can ask the user its Stop-and-ask questions itself, and launches its own graders and reviewers.
