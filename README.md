@@ -15,6 +15,7 @@ Every request starts with the `triage` skill. It splits the request into tasks a
 | `project-status` | Says where the project stands and what blocks the next step |
 | `research` | Finds ideas and examples on the web and in connected tools |
 | `project-setup` | Sets up a new repo with this kit |
+| `night` | Works alone while I sleep: one task after another, no questions, a report in the morning |
 
 The main chat only plans and hands off. The building happens in separate sessions.
 

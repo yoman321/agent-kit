@@ -8,7 +8,7 @@ The source of truth is the GitHub repo https://github.com/yoman321/agent-kit, br
 
 | File | What it is | Where it is used |
 |---|---|---|
-| `.claude/skills/` | `triage`, `feature`, `investigate`, `project-status`, `research`, `project-setup` | Shared, through `~/.claude/skills/` |
+| `.claude/skills/` | `triage`, `feature`, `investigate`, `project-status`, `research`, `project-setup`, `night` | Shared, through `~/.claude/skills/` |
 | `.claude/agents/` | `planner`, `plan-grader`, `build-reviewer`, `verifier` | Shared, through `~/.claude/agents/` |
 | `personal.md` | How you like replies and reports | Every session, through `~/.claude/CLAUDE.md` |
 | `README.md` | What this repo is, for people who visit it | The kit only; never copied |
@@ -65,6 +65,45 @@ printf '@AGENTS.md\n@docs/project.md\n' > <new-project>/CLAUDE.md
 Then fill in `docs/project.md` (Commands → Verify first; the `feature` skill cannot finish without it), add the package hosts to `.claude/settings.json`, and commit.
 
 A skill for one project only goes in its `.claude/skills/`, with a name the kit does not use: a shared skill wins a name clash.
+
+## Night runs
+
+Type `/night` in a project before bed. It works alone, one task at a time, asks nothing, and leaves a report. Anything that needs you waits under "Needs you".
+
+You can give it a list, in any shape, and a stop time:
+
+```text
+/night
+- fix the date bug on the orders page
+- make search faster
+- let me export orders as CSV
+stop at 7
+```
+
+A file works too: `/night do the tasks in tonight.md`. It does your list first, in your order. With no list, or when the list is done, it picks its own work: unfinished work, the backlog, then bugs and upgrades to what you already have. New feature ideas are written down for you, not built.
+
+Before bed:
+
+- Laptop plugged in and lid open, with the Claude app open. The screen can go dark. Closing the lid puts a Mac to sleep, and the work stops.
+- Permission mode on Auto. In a mode that asks, the first prompt stops the night.
+- Usage credits: past your plan's limit they cost real money. The skill stops before that, but only turning them off in your Claude settings makes sure.
+
+Once per computer, allow the merge. Auto mode blocks merging a pull request that no person approved, and it reads this rule only from your own `~/.claude/settings.json`, never from a project. Add this there by hand (keep `"$defaults"`, or the built-in rules may be lost):
+
+```json
+{
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "During a /night run that I started: turning on GitHub auto-merge, with squash, for a pull request Claude opened in my own repo is allowed once its verify commands pass and it touches nothing in the Auto-merge list of docs/project.md. Turning on the repo setting that allows auto-merge is allowed too."
+    ]
+  }
+}
+```
+
+Without it, a night run still builds and opens pull requests, but they may wait for you in the morning.
+
+Make the project's tests a required check on `main` (GitHub → Settings → Branches). With none, GitHub merges at once, and the only tests that ran are the ones on your computer.
 
 ## Changing the shared parts
 
