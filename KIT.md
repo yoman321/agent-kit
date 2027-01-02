@@ -8,7 +8,7 @@ The source of truth is the GitHub repo https://github.com/yoman321/agent-kit, br
 
 | File | What it is | Where it is used |
 |---|---|---|
-| `.claude/skills/` | `triage`, `feature`, `investigate`, `project-status`, `research`, `project-setup`, `night` | Shared, through `~/.claude/skills/` |
+| `.claude/skills/` | `triage`, `feature`, `investigate`, `project-status`, `research`, `project-setup`, `debt`, `night` | Shared, through `~/.claude/skills/` |
 | `.claude/agents/` | `planner`, `plan-grader`, `build-reviewer`, `verifier` | Shared, through `~/.claude/agents/` |
 | `personal.md` | How you like replies and reports | Every session, through `~/.claude/CLAUDE.md` |
 | `README.md` | What this repo is, for people who visit it | The kit only; never copied |
@@ -65,6 +65,21 @@ printf '@AGENTS.md\n@docs/project.md\n' > <new-project>/CLAUDE.md
 Then fill in `docs/project.md` (Commands → Verify first; the `feature` skill cannot finish without it), add the package hosts to `.claude/settings.json`, and commit.
 
 A skill for one project only goes in its `.claude/skills/`, with a name the kit does not use: a shared skill wins a name clash.
+
+## Cleaning up debt
+
+Type `/debt` in a project. It reads the code, changes nothing, and shows a numbered list of old mess: dead code, leftovers, copies, tangles and unused packages. Each find has its proof and a grade.
+
+```text
+/debt                  look, then ask which to fix
+/debt look src/orders  look at one folder
+/debt fix 2 5          fix those two from the list
+/debt fix              fix every find graded safe, then ask about the rest
+```
+
+Each fix is its own small pull request, with one kind of mess in it. Removing a package, or anything something outside the repo may use, always waits for your yes. The list is `plans/debt-list.md`, on this computer only.
+
+For code you changed just now, use `/simplify`, which comes with Claude Code.
 
 ## Night runs
 

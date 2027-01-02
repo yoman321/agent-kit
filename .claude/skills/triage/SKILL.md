@@ -1,6 +1,6 @@
 ---
 name: triage
-description: Use first on any request for work in this repo, and always when one message asks for more than one thing. Splits the request into tasks, picks the workflow skill for each (feature, investigate, project-status, research, project-setup, night), and hands each one off to its own session or subagent. The main chat only brainstorms, splits and reads results back; it never builds.
+description: Use first on any request for work in this repo, and always when one message asks for more than one thing. Splits the request into tasks, picks the workflow skill for each (feature, investigate, project-status, research, project-setup, debt, night), and hands each one off to its own session or subagent. The main chat only brainstorms, splits and reads results back; it never builds.
 ---
 
 # Triage: one request, the right workflow for each task
@@ -34,6 +34,7 @@ Write each task the user asked for as one line. Two asks about the same change a
 | "What is left?", "Where do things stand?", "What next?" | `project-status` (read only) |
 | "Find ideas for X", "What are others doing about Y?" | `research` (read only) |
 | "Set up this repo", a repo with no `docs/project.md` | `project-setup` |
+| "Clean up this code", "remove dead code", "what can we delete?" | `debt` (old code that works; what it does stays the same) |
 | "Work through the night", "keep going while I sleep" | `night` (no questions until morning) |
 | A question about tools, not this code | No skill. Answer it. |
 
@@ -49,6 +50,7 @@ Grep and read until you know the files each task will edit. Two tasks that edit 
 | `project-setup` | its own session, in the main folder | `high` |
 | `investigate` | a subagent | `high` |
 | `project-status`, `research` | a subagent | `medium` |
+| `debt` | here: this chat leads, agents look, and each fix is its own `feature` session | the user's |
 | `night` | here: this chat leads the night, and agents do the work | the user's |
 | A question about tools, brainstorming | here | the user's |
 
